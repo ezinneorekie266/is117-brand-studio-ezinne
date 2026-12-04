@@ -11,6 +11,7 @@
   const clearBag = document.querySelector("#clear-bag");
   const sizes = ["S", "M", "L", "XL"];
   const bag = [];
+  const quantityInput = document.querySelector("#quantity");
 
   const renderBag = () => {
     bagCount.textContent = String(bag.length);
@@ -38,7 +39,17 @@
     }
 
     sizeError.hidden = true;
-    bag.push(selected.value);
+    const quantity = Number(quantityInput.value);
+
+if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+  bagStatus.textContent = "Enter a quantity between 1 and 10.";
+  quantityInput.focus();
+  return;
+}
+
+for (let i = 0; i < quantity; i++) {
+  bag.push(selected.value);
+}
     renderBag();
     const itemWord = bag.length === 1 ? "item" : "items";
     bagStatus.textContent = `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
